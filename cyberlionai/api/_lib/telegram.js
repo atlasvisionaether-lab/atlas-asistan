@@ -364,6 +364,10 @@ const mesaj = {
     if (tur === 'downtime') return ONEK + ' 🔴 Erişilemiyor: ' + a + ' (' + kod(d.reason) + ')';
     if (tur === 'new_findings') return ONEK + ' 🆕 Yeni bulgu: ' + a + ' — ' + Number(d.count) + ' adet'
       + (d.first ? ' (' + kod(d.first) + ')' : '');
+    if (tur === 'script_change') return ONEK + ' 💳 Ödeme sayfasında değişiklik: ' + a
+      + ' — yeni ' + Number(d.added || 0) + ', değişen ' + Number(d.changed || 0)
+      + ', kaldırılan ' + Number(d.removed || 0) + ' betik'
+      + (Array.isArray(d.headers) && d.headers.length ? ', başlık: ' + d.headers.map(kod).join(', ') : '');
     if (tur === 'recovered') return ONEK + ' 🟢 Yeniden erişilebilir: ' + a
       + (typeof d.downMinutes === 'number' ? ' (' + d.downMinutes + ' dk kesinti)' : '');
     return ONEK + ' ℹ️ İzleme: ' + a + ' ' + kod(tur);

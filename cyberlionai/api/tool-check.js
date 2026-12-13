@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * POST /api/tool-check { type: 'headers' | 'email' | 'ssl' | 'blacklist', url }  → ücretsiz araç sonucu
+ * POST /api/tool-check { type: 'headers' | 'email' | 'ssl' | 'blacklist' | 'payscript', url }  → ücretsiz araç sonucu
  *
  * Anonim. PASİF okuma (bkz. _lib/toolcheck.js); her istek tarama günlüğüne
  * yazılıyor (seviye: passive). Ana ücretsiz tarama kotasını HARCAMAZ; kendi
@@ -22,7 +22,7 @@ const DAILY_MAX = 10;
 const CACHE_SECONDS = 3600;
 /* Kullanıcının girdisinden kaynaklanan hatalar 400; geri kalanı hedefe veya
    DNS'e ulaşılamadı demek (502). */
-const HATALI_GIRDI = ['blocked_target', 'bad_domain', 'domain_not_found'];
+const HATALI_GIRDI = ['blocked_target', 'bad_domain', 'domain_not_found', 'not_html'];
 
 async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -51,8 +51,8 @@ async function handler(req, res) {
     } catch (err) { /* sınır uygulanamadı */ }
   }
 
-  /* Kara liste yolu da sorguluyor (ornek.com/a ≠ ornek.com/b); diğerleri host. */
-  const cacheKey = 'cl:tool:' + type + ':' + host + (type === 'blacklist' ? target.url.pathname : '');
+  /* Kara liste ve ödeme sayfası aracı yolu da kullanıyor (ornek.com/a ≠ ornek.com/b); diğerleri host. */
+  const cacheKey = 'cl:tool:' + type + ':' + host + (type === 'blacklist' || type === 'payscript' ? target.url.pathname : '');
   if (store.isConfigured()) {
     try {
       const cached = await store.cacheGet(cacheKey);

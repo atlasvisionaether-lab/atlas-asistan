@@ -148,7 +148,14 @@ const KIND_TR = {
   },
   downtime: function (d) { return 'Site erişilemedi (' + String(d.reason || '') + ')'; },
   recovered: function () { return 'Site yeniden erişilebilir oldu'; },
-  new_findings: function (d) { return 'Önceki taramada olmayan ' + Number(d.count) + ' yeni bulgu: ' + String(d.first || ''); }
+  new_findings: function (d) { return 'Önceki taramada olmayan ' + Number(d.count) + ' yeni bulgu: ' + String(d.first || ''); },
+  /* Ödeme sayfası betik izleme (_lib/payscript-monitor.js). */
+  script_change: function (d) {
+    return 'Ödeme sayfasında değişiklik (' + String(d.url || '') + '): yeni ' + Number(d.added || 0)
+      + ', içeriği değişen ' + Number(d.changed || 0) + ', kaldırılan ' + Number(d.removed || 0) + ' betik'
+      + (Array.isArray(d.headers) && d.headers.length ? '; değişen başlık: ' + d.headers.join(', ') : '')
+      + '. Panelden inceleyip onaylayın.';
+  }
 };
 
 /**

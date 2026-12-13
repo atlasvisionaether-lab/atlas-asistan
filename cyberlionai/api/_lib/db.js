@@ -1026,7 +1026,11 @@ async function deleteAccountData(userId, email) {
     /* Asistan hafızası ve tercihi (011). auth.users silinince CASCADE ile de
        giderdi; burada açıkça silinmesi sayının sertifikaya yazılması için. */
     ['cl_assistant_messages', kullanici],
-    ['cl_user_prefs', kullanici]
+    ['cl_user_prefs', kullanici],
+    /* Ödeme sayfası betik izleme (014). Envanter sayfaya cascade ile de bağlı;
+       önce açıkça siliniyor ki sayısı silme sertifikasına yazılsın. */
+    ['cl_payment_scripts', kullanici],
+    ['cl_payment_pages', kullanici]
   ];
 
   const silinen = {};

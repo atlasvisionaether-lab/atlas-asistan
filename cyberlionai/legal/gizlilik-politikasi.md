@@ -24,6 +24,7 @@ Cyber Lion AI olarak gizliliğinize önem veriyoruz.
 - Bekleme listesi: Bir plan için bekleme listesine yazıldıysanız e-posta adresiniz, plan ve (verdiyseniz) alan adınız kaydedilir
 - Doğrulanmış alan adları: Sahipliğini kanıtladığınız alan adları hesabınıza kaydedilir; aktif tarama ve Cloudflare düzeltmesi yalnızca bu alan adlarında çalışır
 - İzleme uyarıları: Ücretli planlarda günlük izleme bir sorun bulduğunda (skor düşüşü, sertifika bitişi, kara liste) uyarı kaydı hesabınıza yazılır
+- Ödeme sayfası izleme: Ücretli planlarda izlemeye aldığınız ödeme sayfasının adresi, sayfadaki betiklerin adresleri ve içerik özetleri (SHA-256), güvenlik başlıklarının özetleri ve betikler için yazdığınız onay gerekçeleri hesabınıza kaydedilir. Betiklerin içeriği ve başlıkların ham değeri saklanmaz
 - Tarama günlüğü: Her tarama; alan adı, tarama seviyesi, doğrulama durumu ve zamanla kaydedilir ve hukuki ispat için 12 ay saklanır. İzinsiz tarama şüphesinde bu kayıt incelenir
 - Düzeltme siparişleri: Ücretli bir düzeltme satın aldıysanız sipariş kaydı (alan adı, tutar, ödeme zamanı) fatura ve vergi yükümlülüğü için saklanır
 - Asistan soruları: Canlı Asistan'ın yapay zekâ katmanını açık rızanızla kullanırsanız, sorunuz ve sohbetteki son mesajlar yanıt üretmek için yapay zekâ hizmet sağlayıcılarına iletilir. E-posta adresi, IP adresi ve anahtar/şifre biçimli değerler gönderilmeden önce otomatik gizlenir. Asistan hafızasını açmadıysanız bu sorular bizde saklanmaz
@@ -54,7 +55,7 @@ Cyber Lion AI olarak gizliliğinize önem veriyoruz.
 
 Her silme işleminden sonra size bir silme sertifikası kodu gösterilir ve hesabınızın e-posta adresine gönderilir; kodu https://www.cyberlionai.com/silme-sertifikasi adresinde doğrulayabilirsiniz.
 
-Silinenler: hesabınız (e-posta ve giriş bilgileri), tarama geçmişiniz ve bulgularınız, yapay zekâ rapor özetleri, aboneliğiniz ve iyzico referansları, bildirim cihaz jetonunuz, doğruladığınız alan adları, izleme uyarılarınız, asistan konuşmalarınız ve hafıza tercihiniz ve bekleme listesi kaydınız.
+Silinenler: hesabınız (e-posta ve giriş bilgileri), tarama geçmişiniz ve bulgularınız, yapay zekâ rapor özetleri, aboneliğiniz ve iyzico referansları, bildirim cihaz jetonunuz, doğruladığınız alan adları, izleme uyarılarınız, izlenen ödeme sayfalarınız ve betik envanteriniz, asistan konuşmalarınız ve hafıza tercihiniz ve bekleme listesi kaydınız.
 
 Silinmeyenler ve sebebi: tarama günlüğü ile düzeltme siparişi kayıtları yasal yükümlülük (hukuki ispat ve vergi mevzuatı) gereği saklanır; bu satırlar silinmez ama **kimliğinizle bağı kesilir**. Ödeme ve fatura kayıtları yasal saklama süresince iyzico tarafında kalır; kart bilgileriniz bizde hiç tutulmaz.
 

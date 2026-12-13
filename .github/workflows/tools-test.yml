@@ -283,6 +283,11 @@ jobs:
       - name: Ücretsiz araçlar (tool-check)
         run: node cyberlionai/tools/tool-check-test.js
 
+      # Ödeme sayfası betik izleme (PCI DSS 6.4.3 / 11.6.1): taban çizgisinde
+      # uyarı yok, değişen betiğin onayı düşer, ölçülemeyen betik "değişti" sayılmaz.
+      - name: Ödeme sayfası betik izleme
+        run: node cyberlionai/tools/payscript-test.js
+
       - name: Geçersiz sertifikada tam tarama
         run: node cyberlionai/tools/scan-cert-test.js
 

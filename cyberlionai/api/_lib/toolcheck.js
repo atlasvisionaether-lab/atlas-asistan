@@ -3,7 +3,8 @@
 /**
  * Ücretsiz tek konulu araçlar (/araclar/*): güvenlik başlıkları ('headers'),
  * e-posta kimlik doğrulaması ('email': SPF + DMARC), SSL/TLS ('ssl') ve kara
- * liste ('blacklist': Google Web Risk).
+ * liste ('blacklist': Google Web Risk) ve ödeme sayfası betik envanteri
+ * ('payscript': _lib/payscript.js, tek seferlik; sürekli izleme panelde).
  *
  * Tam taramanın KOPYASI değil: aynı motoru (engines/header-scanner.js) ve
  * aynı SSRF kapısını (scanner.guardedFetch → guard.assertPublicHost)
@@ -23,11 +24,17 @@ const { CHECKS, NOTE_FIX } = require('./report.js');
 const fixpricing = require('./fixpricing.js');
 const mail = require('./mail.js');
 const webrisk = require('./webrisk.js');
+const payscript = require('./payscript.js');
 const net = require('net');
 
 const HEADER_IDS = ['https', 'hsts', 'csp', 'xframe', 'nosniff', 'referrer', 'permissions', 'disclosure'];
 const TOP_N = 3;
-const TYPES = ['headers', 'email', 'ssl', 'blacklist'];
+const TYPES = ['headers', 'email', 'ssl', 'blacklist', 'payscript'];
+/* Ücretsiz araçta indirilen dış betik ve süre bütçesi. Uç 30 sn'de kesiliyor:
+   sayfa (≤9 sn) + bütçe + bütçe dolarken başlamış son grup (≤9 sn) < 30. */
+const PAYSCRIPT_MAX_EXTERNAL = 15;
+const PAYSCRIPT_BUDGET_MS = 8000;
+const PAYSCRIPT_LIST_MAX = 40;
 
 /** Bağlamdan (headers + finalUrl) araç sonucunu üretir. Saf: ağ yok. */
 function headersReport(context) {
@@ -319,6 +326,41 @@ async function blacklistRun(target, deps) {
 }
 
 /**
+ * Ödeme sayfası betik envanteri, tek seferlik (ücretsiz araç). Liste en çok
+ * PAYSCRIPT_LIST_MAX betik; satır içi betikten yalnızca ilk 120 karakter.
+ */
+function payscriptReport(inv) {
+  return {
+    type: 'payscript',
+    host: inv.host,
+    finalUrl: inv.finalUrl,
+    counts: inv.counts,
+    findings: inv.findings,
+    csp: inv.csp,
+    skipped: inv.skipped || 0,
+    scripts: inv.scripts.slice(0, PAYSCRIPT_LIST_MAX).map(function (s) {
+      return {
+        kind: s.kind, src: s.src, host: s.host, party: s.party, provider: s.provider,
+        publicCdn: !!s.publicCdn, insecure: !!s.insecure, sri: !!s.integrity,
+        sriValid: typeof s.sriValid === 'boolean' ? s.sriValid : null,
+        sriSuggestion: s.sriSuggestion || null, fetched: s.kind === 'inline' || !!s.hash,
+        preview: s.preview || null
+      };
+    }),
+    more: Math.max(0, inv.scripts.length - PAYSCRIPT_LIST_MAX),
+    checkedAt: inv.fetchedAt
+  };
+}
+
+async function payscriptRun(target, deps) {
+  const inv = await payscript.inventoryPage(target.url.href, {
+    fetch: deps && deps.fetch, maxExternal: PAYSCRIPT_MAX_EXTERNAL, budgetMs: PAYSCRIPT_BUDGET_MS
+  });
+  if (!inv.ok) return { ok: false, code: inv.code === 'not_html' ? 'not_html' : inv.code };
+  return Object.assign({ ok: true }, payscriptReport(inv));
+}
+
+/**
  * Sonucun uç önbelleğinde kalabileceği süre (sn). Kara liste eşleşmesi
  * Google'ın verdiği geçerlilik süresini aşamaz; süresi yoksa önbelleğe
  * alınmaz (0). Diğer türler varsayılanı kullanır.
@@ -351,6 +393,7 @@ async function run(type, rawUrl, deps) {
   if (type === 'email') return emailRun(target.host, deps);
   if (type === 'ssl') return sslRun(target, deps);
   if (type === 'blacklist') return blacklistRun(target, deps);
+  if (type === 'payscript') return payscriptRun(target, deps);
   const fetchFn = (deps && deps.fetch) || scanner.guardedFetch;
   let sonuc;
   try {
@@ -363,4 +406,4 @@ async function run(type, rawUrl, deps) {
     headersReport({ headers: sonuc.response.headers, finalUrl: sonuc.finalUrl, html: null }));
 }
 
-module.exports = { run, headersReport, emailReport, sslReport, blacklistReport, cacheSecondsFor, HEADER_IDS, EMAIL_IDS, SSL_IDS, TOP_N, TYPES };
+module.exports = { run, headersReport, emailReport, sslReport, blacklistReport, payscriptReport, cacheSecondsFor, HEADER_IDS, EMAIL_IDS, SSL_IDS, TOP_N, TYPES };
