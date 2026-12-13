@@ -75,6 +75,10 @@
       'notif.title': 'Bildirimler', 'notif.weekly': 'Günlük izleme ve uyarılar', 'notif.email': 'E-posta bildirim tercihleri',
       'mon.domain': 'İzlenecek alan adı', 'mon.save': 'Kaydet',
       'alerts.title': 'İzleme uyarıları', 'alerts.markRead': 'Tümünü okundu işaretle',
+      'nav.payment': 'Ödeme Sayfası', 'ps.title': 'Ödeme Sayfası Betik İzleme',
+      'ps.desc': 'Ödeme sayfanızdaki her betiği kaydederiz; yeni bir betik eklenir ya da var olan bir betiğin içeriği değişirse sizi uyarırız. Kart bilgisi çalan saldırıların (Magecart) çoğu tam olarak böyle başlar. Her betiği gerekçesiyle onaylamanız PCI DSS 4.0 gereksinim 6.4.3 ve 11.6.1 için kayıt oluşturur.',
+      'ps.url': 'Ödeme sayfasının adresi', 'ps.add': 'İzlemeye al',
+      'ps.limit': 'Tarayıcı çalıştırmıyoruz: sayfa açıldıktan sonra başka bir betiğin eklediği betikler (ör. Google Tag Manager etiketleri) görünmez; GTM\'in kendisi görünür ve içeriği değişirse uyarı verilir. Tam görünürlük için CSP raporlamasını açmanızı öneririz.',
       'tools.title': 'Araçlar', 'tools.dnsTitle': 'SPF ve DMARC Doğrulama',
       'badge.title': 'Canlı Güven Rozeti',
       'badge.desc': "Doğrulanmış alan adınızın son tarama skorunu ve tarihini gösteren rozet. Skor 80'in altındaysa gri görünür. Pro ve Enterprise planlarına dahildir.",
@@ -138,6 +142,43 @@
       monNoSub: 'Etkin bir Pro veya Enterprise aboneliği bulunamadı.',
       monInvalid: 'Geçerli bir alan adı girin.',
       alertsNone: 'Henüz uyarı yok.',
+      psPlanNeeded: 'Ödeme sayfası izleme Pro (1 sayfa) ve Enterprise (10 sayfa) planlarına dahildir. Tek seferlik kontrol için ücretsiz aracı kullanabilirsiniz: /araclar/odeme-betik-kontrolu',
+      psPlanInfo: '{used} / {limit} sayfa izleniyor · her {hours} saatte bir kontrol',
+      psUnavailable: 'Ödeme sayfası izleme şu anda okunamıyor.',
+      psNone: 'Henüz izlenen ödeme sayfası yok. Ödeme ya da sepet sayfanızın adresini ekleyin.',
+      psAdding: 'Sayfa indiriliyor ve betikler kaydediliyor (bu 30 saniye sürebilir)…',
+      psAdded: 'Sayfa izlemeye alındı. Betikleri inceleyip gerekçesiyle onaylayın.',
+      psAddedFail: 'Sayfa kaydedildi ama ilk kontrol yapılamadı ({code}). Adresi kontrol edip yeniden deneyin.',
+      psErr_ownership_required: 'Bu adres aboneliğinizdeki alan adında değil. Önce alan adını doğrulayın: /verify',
+      psErr_https_required: 'Ödeme sayfası https:// ile başlamalı.',
+      psErr_invalid_url: 'Geçerli bir sayfa adresi girin (https://…).',
+      psErr_limit_reached: 'Planınızdaki sayfa sınırına ulaştınız ({limit}).',
+      psErr_already_added: 'Bu sayfa zaten izleniyor.',
+      psErr_plan_required: 'Bu özellik Pro ve Enterprise planlarına dahildir.',
+      psErr_too_soon: 'Bu sayfa az önce kontrol edildi; 15 dakika sonra yeniden deneyin.',
+      psErr_justification_required: 'Onay için kısa bir gerekçe yazın (ör. "iyzico ödeme formu").',
+      psErr_justification_too_long: 'Gerekçe en fazla 300 karakter olabilir.',
+      psErr_nothing_selected: 'Onaylamak için en az bir betik seçin.',
+      psLast: 'Son kontrol: {date}', psNever: 'Henüz kontrol edilmedi',
+      psStatusFail: 'Son kontrol başarısız: {code}',
+      psCounts: '{total} betik · {third} üçüncü taraf · {pending} onay bekliyor',
+      psPending: 'ONAY BEKLİYOR', psApproved: 'ONAYLI', psInline: 'satır içi', psThird: 'üçüncü taraf', psFirst: 'kendi alanınız',
+      psSriOk: 'SRI geçerli', psSriBad: 'SRI TUTMUYOR', psNoSri: 'SRI yok', psChanged: 'İÇERİK DEĞİŞTİ',
+      psNotFetched: 'içerik indirilemedi',
+      psWhy: 'Gerekçe (ör. "iyzico ödeme formu", "Google Analytics, pazarlama ekibi onayı")',
+      psApprove: 'Seçilenleri onayla', psRecheck: 'Şimdi kontrol et', psRemove: 'İzlemeden çıkar',
+      psRemoveConfirm: 'Bu sayfa ve betik envanteri silinecek. Emin misiniz?',
+      psApprovedMsg: 'Seçilen betikler onaylandı.', psChecked: 'Kontrol tamamlandı.',
+      psf_insecure_script: 'Şifresiz (http://) yüklenen betik: {count}',
+      psf_sri_mismatch: 'SRI etiketi içerikle tutmuyor: {count}',
+      psf_public_cdn_no_sri: 'Genel CDN\'den SRI olmadan yüklenen betik: {count}',
+      psf_no_csp: 'İçerik Güvenliği Politikası (CSP) yok',
+      psf_csp_report_only: 'CSP yalnızca rapor modunda',
+      psf_csp_no_script_src: 'CSP betik kaynaklarını sınırlamıyor',
+      psf_csp_weak: 'CSP zayıf (\'unsafe-inline\' ya da joker kaynak)',
+      psf_third_party_no_sri: 'SRI etiketi olmayan üçüncü taraf betik: {count}',
+      psf_unknown_third_party: 'Tanınmayan üçüncü taraf kaynak: {count}',
+      psf_no_csp_reporting: 'CSP raporlaması kapalı',
       badgeNone: 'Rozet için önce alan adınızı doğrulayın: /verify',
       badgeFree: 'Rozet Pro ve Enterprise planlarında etkin olur; şimdilik "doğrulanmadı" görünür.',
       badgeCopy: 'Kodu kopyala', badgeCopied: 'Kopyalandı',
@@ -154,6 +195,7 @@
       al_downtime: 'Site erişilemiyor ({reason})',
       al_recovered: 'Site yeniden erişilebilir',
       al_new_findings: 'Önceki taramada olmayan {count} yeni bulgu: {first}',
+      al_script_change: 'Ödeme sayfasında değişiklik ({url}): yeni {added}, içeriği değişen {changed}, kaldırılan {removed} betik. Aşağıdaki Ödeme Sayfası İzleme bölümünden inceleyin.',
       pwShort: 'Şifre en az 10 karakter olmalı.', pwLong: 'Şifre çok uzun.', pwMismatch: 'Şifreler eşleşmiyor.',
       pwWeak: 'Bu şifre çok zayıf; daha uzun ve tahmin edilmesi zor bir şifre seçin.',
       pwOk: 'Şifreniz güncellendi.', pwAuth: 'Oturumunuzun süresi dolmuş. Lütfen yeniden giriş yapın.',
@@ -217,6 +259,10 @@
       'notif.title': 'Notifications', 'notif.weekly': 'Daily monitoring and alerts', 'notif.email': 'Email notification preferences',
       'mon.domain': 'Domain to monitor', 'mon.save': 'Save',
       'alerts.title': 'Monitoring alerts', 'alerts.markRead': 'Mark all as read',
+      'nav.payment': 'Payment Page', 'ps.title': 'Payment Page Script Monitoring',
+      'ps.desc': 'We record every script on your payment page and alert you when a new script appears or an existing script\'s content changes. Most card-skimming (Magecart) attacks start exactly this way. Approving each script with a justification creates a record for PCI DSS 4.0 requirements 6.4.3 and 11.6.1.',
+      'ps.url': 'Payment page address', 'ps.add': 'Start monitoring',
+      'ps.limit': 'We do not run a browser: scripts injected by another script after the page loads (e.g. Google Tag Manager tags) are not visible; GTM itself is visible and you are alerted if its content changes. Enable CSP reporting for full visibility.',
       'tools.title': 'Tools', 'tools.dnsTitle': 'SPF & DMARC Check',
       'badge.title': 'Live Trust Badge',
       'badge.desc': 'A badge showing the latest scan score and date of your verified domain. It turns grey below 80. Included in the Pro and Enterprise plans.',
@@ -279,6 +325,43 @@
       monNoSub: 'No active Pro or Enterprise subscription was found.',
       monInvalid: 'Enter a valid domain.',
       alertsNone: 'No alerts yet.',
+      psPlanNeeded: 'Payment page monitoring is included in Pro (1 page) and Enterprise (10 pages). For a one-time check use the free tool: /araclar/odeme-betik-kontrolu',
+      psPlanInfo: '{used} / {limit} pages monitored · checked every {hours} hours',
+      psUnavailable: 'Payment page monitoring cannot be read right now.',
+      psNone: 'No payment page is monitored yet. Add the address of your checkout or cart page.',
+      psAdding: 'Downloading the page and recording scripts (this can take 30 seconds)…',
+      psAdded: 'Page is now monitored. Review the scripts and approve them with a justification.',
+      psAddedFail: 'Page saved but the first check failed ({code}). Check the address and try again.',
+      psErr_ownership_required: 'This address is not on your subscription domain. Verify the domain first: /verify',
+      psErr_https_required: 'The payment page must start with https://.',
+      psErr_invalid_url: 'Enter a valid page address (https://…).',
+      psErr_limit_reached: 'You have reached your plan\'s page limit ({limit}).',
+      psErr_already_added: 'This page is already monitored.',
+      psErr_plan_required: 'This feature is included in the Pro and Enterprise plans.',
+      psErr_too_soon: 'This page was just checked; try again in 15 minutes.',
+      psErr_justification_required: 'Write a short justification to approve (e.g. "iyzico payment form").',
+      psErr_justification_too_long: 'The justification can be at most 300 characters.',
+      psErr_nothing_selected: 'Select at least one script to approve.',
+      psLast: 'Last check: {date}', psNever: 'Not checked yet',
+      psStatusFail: 'Last check failed: {code}',
+      psCounts: '{total} scripts · {third} third-party · {pending} awaiting approval',
+      psPending: 'AWAITING APPROVAL', psApproved: 'APPROVED', psInline: 'inline', psThird: 'third-party', psFirst: 'your domain',
+      psSriOk: 'SRI valid', psSriBad: 'SRI MISMATCH', psNoSri: 'no SRI', psChanged: 'CONTENT CHANGED',
+      psNotFetched: 'content not downloaded',
+      psWhy: 'Justification (e.g. "iyzico payment form", "Google Analytics, approved by marketing")',
+      psApprove: 'Approve selected', psRecheck: 'Check now', psRemove: 'Stop monitoring',
+      psRemoveConfirm: 'This page and its script inventory will be deleted. Are you sure?',
+      psApprovedMsg: 'Selected scripts approved.', psChecked: 'Check completed.',
+      psf_insecure_script: 'Script loaded over plain http://: {count}',
+      psf_sri_mismatch: 'SRI tag does not match content: {count}',
+      psf_public_cdn_no_sri: 'Script from a public CDN without SRI: {count}',
+      psf_no_csp: 'No Content Security Policy (CSP)',
+      psf_csp_report_only: 'CSP is in report-only mode',
+      psf_csp_no_script_src: 'CSP does not restrict script sources',
+      psf_csp_weak: 'Weak CSP (\'unsafe-inline\' or a wildcard source)',
+      psf_third_party_no_sri: 'Third-party script without an SRI tag: {count}',
+      psf_unknown_third_party: 'Unrecognised third-party source: {count}',
+      psf_no_csp_reporting: 'CSP reporting is off',
       badgeNone: 'Verify your domain first to get a badge: /verify',
       badgeFree: 'The badge activates on the Pro and Enterprise plans; until then it shows "not verified".',
       badgeCopy: 'Copy code', badgeCopied: 'Copied',
@@ -295,6 +378,7 @@
       al_downtime: 'Site unreachable ({reason})',
       al_recovered: 'Site reachable again',
       al_new_findings: '{count} new finding(s) not seen in the previous scan: {first}',
+      al_script_change: 'Payment page changed ({url}): {added} new, {changed} modified, {removed} removed script(s). Review them in the Payment Page Monitoring section below.',
       pwShort: 'Password must be at least 10 characters.', pwLong: 'Password is too long.', pwMismatch: 'Passwords do not match.',
       pwWeak: 'This password is too weak; choose a longer, harder-to-guess one.',
       pwOk: 'Your password has been updated.', pwAuth: 'Your session has expired. Please sign in again.',
@@ -1006,6 +1090,7 @@
     bindMonitor();
     loadAlerts();
     loadBadges();
+    loadPayPages();
   }
 
   var monBound = false;
@@ -1036,6 +1121,166 @@
     });
     $('alertsRead').addEventListener('click', function () {
       postJSON('/api/panel/alerts', { read: true }).then(function () { loadAlerts(); });
+    });
+  }
+
+  /* ================= Ödeme sayfası betik izleme ================= */
+  var psBound = false;
+  function psError(r) {
+    var e = r && r.data && r.data.error ? r.data.error : {};
+    var key = 'psErr_' + e.code;
+    return DICT[lang][key] !== undefined || DICT.tr[key] !== undefined ? fill(t(key), { limit: e.limit }) : t('failed');
+  }
+
+  function psTag(text, cls) { return tag('span', 'ps-tag' + (cls ? ' ps-tag--' + cls : ''), text); }
+
+  function renderPayPage(p) {
+    var wrap = tag('div', 'ps-page');
+    var head = tag('div', 'ps-head');
+    var title = tag('span', 'ps-url', p.label ? p.label + ' — ' + p.url : p.url);
+    head.appendChild(title);
+    var actions = tag('span', 'ps-approve');
+    var re = tag('button', 'btn btn--ghost', t('psRecheck')); re.type = 'button';
+    var rm = tag('button', 'btn btn--ghost', t('psRemove')); rm.type = 'button';
+    actions.appendChild(re); actions.appendChild(rm);
+    head.appendChild(actions);
+    wrap.appendChild(head);
+
+    var scripts = p.scripts || [];
+    var pending = scripts.filter(function (s) { return s.status === 'pending'; });
+    var meta = p.lastCheckedAt ? fill(t('psLast'), { date: fmtDate(p.lastCheckedAt, true) }) : t('psNever');
+    if (p.lastStatus && p.lastStatus !== 'ok') meta += ' · ' + fill(t('psStatusFail'), { code: p.lastStatus });
+    meta += ' · ' + fill(t('psCounts'), {
+      total: scripts.length,
+      third: scripts.filter(function (s) { return s.party === 'third'; }).length,
+      pending: pending.length
+    });
+    wrap.appendChild(tag('p', 'ps-meta', meta));
+
+    var fnd = (p.summary && p.summary.findings) || [];
+    if (fnd.length) {
+      var tags = tag('div', 'ps-tags');
+      fnd.forEach(function (f) {
+        var cls = f.severity === 'critical' || f.severity === 'high' ? 'bad' : f.severity === 'low' ? '' : 'pending';
+        tags.appendChild(psTag(fill(t('psf_' + f.id), { count: f.count }), cls));
+      });
+      wrap.appendChild(tags);
+    }
+
+    var ul = tag('ul', 'ps-list');
+    scripts.forEach(function (s) {
+      var li = document.createElement('li');
+      if (s.status === 'pending') {
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = String(s.id); cb.setAttribute('aria-label', s.src || t('psInline'));
+        li.appendChild(cb);
+      }
+      var body = tag('div', 'ps-src');
+      /* Betik adresi ve önizleme yalnızca metin olarak basılır. */
+      body.appendChild(document.createTextNode(s.kind === 'inline' ? t('psInline') + ': ' + (s.preview || '') : (s.src || '')));
+      var sub = [];
+      if (s.provider) sub.push(s.provider);
+      sub.push(s.party === 'third' ? t('psThird') : t('psFirst'));
+      if (s.kind === 'external' && !s.hash) sub.push(t('psNotFetched'));
+      if (s.justification) sub.push('“' + s.justification + '”');
+      body.appendChild(tag('small', null, sub.join(' · ')));
+      var tg2 = tag('div', 'ps-tags');
+      tg2.appendChild(s.status === 'pending' ? psTag(t('psPending'), 'pending') : psTag(t('psApproved'), 'approved'));
+      if (s.changedAt && s.status === 'pending' && s.kind === 'external') tg2.appendChild(psTag(t('psChanged'), 'bad'));
+      if (s.kind === 'external') {
+        if (s.sriValid === false) tg2.appendChild(psTag(t('psSriBad'), 'bad'));
+        else if (s.sriPresent) tg2.appendChild(psTag(t('psSriOk'), 'approved'));
+        else if (s.party === 'third') tg2.appendChild(psTag(t('psNoSri')));
+      }
+      body.appendChild(tg2);
+      li.appendChild(body);
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+
+    var msg = tag('p', 'msg');
+    msg.setAttribute('role', 'status');
+    if (pending.length) {
+      var form = tag('form', 'ps-approve');
+      form.noValidate = true;
+      var why = document.createElement('input');
+      why.className = 'input'; why.type = 'text'; why.maxLength = 300;
+      why.placeholder = t('psWhy'); why.setAttribute('aria-label', t('psWhy'));
+      var ok = tag('button', 'btn btn--gold', t('psApprove')); ok.type = 'submit';
+      form.appendChild(why); form.appendChild(ok);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ids = Array.prototype.map.call(ul.querySelectorAll('input[type=checkbox]:checked'), function (c) { return c.value; });
+        if (!ids.length) { setMsg(msg, t('psErr_nothing_selected'), 'err'); return; }
+        if (why.value.trim().length < 3) { setMsg(msg, t('psErr_justification_required'), 'err'); return; }
+        ok.disabled = true;
+        postJSON('/api/panel/payment-pages', { action: 'approve', pageId: p.id, ids: ids, justification: why.value }).then(function (r) {
+          ok.disabled = false;
+          if (r.ok) { setMsg(msg, t('psApprovedMsg'), 'ok'); loadPayPages(); } else setMsg(msg, psError(r), 'err');
+        }).catch(function () { ok.disabled = false; setMsg(msg, t('failed'), 'err'); });
+      });
+      wrap.appendChild(form);
+    }
+    wrap.appendChild(msg);
+
+    re.addEventListener('click', function () {
+      re.disabled = true; setMsg(msg, t('psAdding'));
+      postJSON('/api/panel/payment-pages', { action: 'recheck', pageId: p.id }).then(function (r) {
+        re.disabled = false;
+        if (r.ok) { setMsg(msg, t('psChecked'), 'ok'); loadPayPages(); } else setMsg(msg, psError(r), 'err');
+      }).catch(function () { re.disabled = false; setMsg(msg, t('failed'), 'err'); });
+    });
+    rm.addEventListener('click', function () {
+      if (!window.confirm(t('psRemoveConfirm'))) return;
+      rm.disabled = true;
+      delJSON('/api/panel/payment-pages', { pageId: p.id }).then(function (r) {
+        rm.disabled = false;
+        if (r.ok) loadPayPages(); else setMsg(msg, psError(r), 'err');
+      }).catch(function () { rm.disabled = false; setMsg(msg, t('failed'), 'err'); });
+    });
+    return wrap;
+  }
+
+  function loadPayPages() {
+    var box = $('psPages');
+    if (!box) return;
+    bindPayPages();
+    getJSON('/api/panel/payment-pages').then(function (r) {
+      box.textContent = '';
+      if (!r.ok || !r.data) { $('psForm').hidden = true; setMsg($('psPlanMsg'), t('psUnavailable'), 'err'); return; }
+      var d = r.data;
+      var pages = d.pages || [];
+      if (!d.limit) {
+        $('psForm').hidden = true;
+        setMsg($('psPlanMsg'), t('psPlanNeeded'));
+      } else {
+        $('psForm').hidden = pages.length >= d.limit;
+        setMsg($('psPlanMsg'), fill(t('psPlanInfo'), { used: pages.length, limit: d.limit, hours: d.intervalHours }));
+        if (!pages.length) box.appendChild(tag('p', 'muted', t('psNone')));
+      }
+      pages.forEach(function (p) { box.appendChild(renderPayPage(p)); });
+    }).catch(function () { setMsg($('psPlanMsg'), t('psUnavailable'), 'err'); });
+  }
+
+  function bindPayPages() {
+    if (psBound) return;
+    psBound = true;
+    $('psForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('psMsg');
+      var url = String($('psUrl').value || '').trim();
+      if (!/^https:\/\/[^\s]+\.[^\s]+/i.test(url)) { setMsg(msg, t('psErr_invalid_url'), 'err'); return; }
+      $('psAdd').disabled = true;
+      setMsg(msg, t('psAdding'));
+      postJSON('/api/panel/payment-pages', { action: 'add', url: url }).then(function (r) {
+        $('psAdd').disabled = false;
+        if (!r.ok) { setMsg(msg, psError(r), 'err'); return; }
+        var c = r.data && r.data.check;
+        if (c && c.ok === false) setMsg(msg, fill(t('psAddedFail'), { code: c.code }), 'err');
+        else setMsg(msg, t('psAdded'), 'ok');
+        $('psUrl').value = '';
+        loadPayPages();
+      }).catch(function () { $('psAdd').disabled = false; setMsg(msg, t('failed'), 'err'); });
     });
   }
 

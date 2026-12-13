@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-ticaret Güvenliği: Ödeme Sayfası Betik İzleme ve PCI DSS 4.0 | Cyber Lion AI</title>
+  <meta name="description" content="Ödeme sayfanıza eklenen ya da değiştirilen her JavaScript betiğini yakalayın. Kart bilgisi çalan Magecart saldırılarına karşı sürekli izleme, gerekçeli betik onayı (PCI DSS 4.0 6.4.3 ve 11.6.1), SSL, kara liste ve erişilebilirlik takibi tek panelde." />
+  <link rel="canonical" href="https://www.cyberlionai.com/e-ticaret" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="E-ticaret Ödeme Sayfası Güvenliği | Cyber Lion AI" />
+  <meta property="og:description" content="Ödeme sayfanızdaki betik değişikliklerini müşterileriniz fark etmeden yakalayın. PCI DSS 4.0 6.4.3 ve 11.6.1 için kayıt." />
+  <meta property="og:url" content="https://www.cyberlionai.com/e-ticaret" />
+  <meta property="og:image" content="https://www.cyberlionai.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon-32.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"E-ticaret Ödeme Sayfası Güvenliği","serviceType":"Ödeme sayfası betik izleme (PCI DSS 4.0 6.4.3 ve 11.6.1)","provider":{"@type":"Organization","name":"Cyber Lion AI","url":"https://www.cyberlionai.com/"},"areaServed":"TR","url":"https://www.cyberlionai.com/e-ticaret","offers":[{"@type":"Offer","name":"Pro","price":"249","priceCurrency":"TRY"},{"@type":"Offer","name":"Enterprise","price":"1990","priceCurrency":"TRY"}]}</script>
+  <style>
+  :root{--primary-black:#0a0a0f;--card-black:#1a1a24;
+    --gold-primary:#d4af37;--gold-light:#ffdf00;--text-white:#f0f0f0;--text-gray:#a0a0b0;
+    --glass-bg:rgba(26,26,36,.7);--glass-border:rgba(212,175,55,.2);--hairline:rgba(255,255,255,.08);
+    --ok:#5fd98a;--warn:#ffd166;--bad:#ff8f87;
+    --font-heading:'Orbitron','Segoe UI',sans-serif;--font-body:'Space Grotesk','Segoe UI',sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--primary-black);color:var(--text-white);font-family:var(--font-body);
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(60% 40% at 50% -10%,rgba(212,175,55,.08),transparent 70%)}
+  a{color:var(--gold-primary)}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:4px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .container{width:100%;max-width:960px;margin:0 auto;padding:0 16px}
+  header.top{border-bottom:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(16px)}
+  header.top .container{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;max-width:1120px}
+  .brand{font-family:var(--font-heading);font-weight:800;letter-spacing:.08em;text-decoration:none;color:var(--gold-primary)}
+  .crumb{color:var(--text-gray);font-size:.85rem;margin:28px 0 0}
+  .crumb a{color:var(--text-gray)}
+  h1{font-family:var(--font-heading);font-size:1.6rem;letter-spacing:.04em;line-height:1.3;margin:8px 0 8px}
+  h2{font-family:var(--font-heading);font-size:1.05rem;letter-spacing:.06em;color:var(--gold-primary);margin:32px 0 10px}
+  h3{font-size:1rem;margin:20px 0 6px}
+  .lead{color:var(--text-gray);margin:0 0 22px}
+  .card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:20px;margin-bottom:18px}
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .input{flex:1 1 220px;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--hairline);
+    background:rgba(255,255,255,.03);color:var(--text-white);font:inherit}
+  .btn{display:inline-block;padding:12px 18px;border-radius:10px;border:1px solid var(--gold-primary);background:var(--gold-primary);
+    color:var(--primary-black);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
+  .btn--ghost{background:transparent;color:var(--gold-primary)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .note{color:var(--text-gray);font-size:.85rem;margin:10px 0 0}
+  .msg{margin:12px 0 0;font-size:.92rem;color:var(--text-gray)}
+  .msg--bad{color:var(--bad)}
+  .score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .score b{font-family:var(--font-heading);font-size:2.4rem;line-height:1}
+  .score--good b{color:var(--ok)} .score--mid b{color:var(--warn)} .score--bad b{color:var(--bad)}
+  .score span{color:var(--text-gray)}
+  .finding{border-top:1px solid var(--hairline);padding:14px 0 4px}
+  .finding__head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .finding__head strong{font-size:1rem}
+  .sev{font-size:.75rem;padding:2px 9px;border-radius:999px;border:1px solid currentColor;flex:0 0 auto}
+  .sev--critical,.sev--high{color:var(--bad)} .sev--medium{color:var(--warn)} .sev--low{color:var(--text-gray)}
+  .finding p{margin:6px 0;color:var(--text-gray);font-size:.93rem}
+  .finding code{display:block;padding:10px 12px;border-radius:8px;background:var(--primary-black);border:1px solid var(--hairline);
+    color:var(--gold-primary);font-size:.82rem;overflow-wrap:anywhere;white-space:pre-wrap}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .cta .btn{flex:1 1 220px}
+  .pass-all{color:var(--ok);margin:10px 0 0}
+  article p,article li{color:#d6d6de}
+  article ul{padding-left:20px}
+  article code{color:var(--gold-primary);font-size:.9em}
+  details{border-top:1px solid var(--hairline);padding:12px 0}
+  details summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 0}
+  footer{color:var(--text-gray);font-size:.82rem;text-align:center;padding:40px 16px 30px}
+  .hero{padding:34px 0 6px}
+  .hero h1{font-size:2rem}
+  .kicker{display:inline-block;font-size:.78rem;letter-spacing:.08em;color:var(--gold-primary);border:1px solid var(--glass-border);border-radius:999px;padding:3px 12px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .grid .card{margin:0}
+  .card h3{margin-top:0}
+  .card p{color:var(--text-gray);margin:6px 0 0;font-size:.93rem}
+  .plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .plan .price{font-family:var(--font-heading);font-size:1.6rem;color:var(--text-white)}
+  .plan ul{padding-left:18px;color:#d6d6de;font-size:.93rem}
+  .plan--pop{border-color:var(--gold-primary)}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.9rem}
+  table.cmp th,table.cmp td{border-bottom:1px solid var(--hairline);padding:9px 6px;text-align:left;vertical-align:top}
+  table.cmp th{color:var(--gold-primary);font-weight:600}
+  .honest{border-left:3px solid var(--warn);padding:10px 14px;background:rgba(255,209,102,.05);border-radius:0 10px 10px 0;color:#d6d6de}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="container">
+      <a class="brand" href="/">CYBER LION AI</a>
+      <a class="btn btn--ghost" href="/araclar/odeme-betik-kontrolu">Ücretsiz kontrol</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">E-TİCARET PAKETİ</span>
+      <h1>Ödeme sayfanıza eklenen her betiği, müşterileriniz fark etmeden yakalayın.</h1>
+      <p class="lead">Kart bilgisi çalan saldırıların çoğu ödeme sayfasına tek bir JavaScript dosyası ekleyerek başlar. Sunucunuz sağlam görünür, siparişler akmaya devam eder. Cyber Lion AI ödeme sayfanızdaki her betiği kaydeder ve yeni bir betik eklendiğinde ya da var olan bir betiğin içeriği değiştiğinde sizi uyarır.</p>
+      <div class="cta">
+        <a class="btn" href="/araclar/odeme-betik-kontrolu">Ödeme sayfamı ücretsiz kontrol et</a>
+        <a class="btn btn--ghost" href="/pricing">Planları gör</a>
+      </div>
+    </section>
+
+    <h2>Neden şimdi?</h2>
+    <div class="grid">
+      <div class="card"><h3>Saldırı sizin kodunuzdan gelmiyor</h3><p>Analitik etiketi, sohbet eklentisi, genel bir CDN'deki kütüphane... Ödeme sayfanız onlarca üçüncü taraf dosya yükler. Bunlardan biri değişirse sizin sayfanızda da değişir.</p></div>
+      <div class="card"><h3>PCI DSS 4.0 artık istiyor</h3><p>6.4.3: ödeme sayfasındaki her betiğin envanteri, gerekçesi ve onayı. 11.6.1: betiklerde ve güvenlik başlıklarında yetkisiz değişikliğin en az haftada bir tespiti. Banka ve ödeme kuruluşları bunu sormaya başladı.</p></div>
+      <div class="card"><h3>KVKK'da sorumlu sizsiniz</h3><p>Müşterinizin kart, ad ve adres bilgisi sizin sitenizden sızarsa veri sorumlusu sizsiniz: 72 saat içinde Kurula bildirim ve idari para cezası riski. Erken fark etmek, zararı küçültmenin tek yolu.</p></div>
+    </div>
+
+    <h2>E-ticaret paketinde neler var?</h2>
+    <div class="grid">
+      <div class="card"><h3>Betik envanteri</h3><p>Ödeme sayfanızdaki her dış ve satır içi betik: nereden yüklendiği, hangi sağlayıcıya ait olduğu, SHA-256 özeti ve SRI etiketinin geçerli olup olmadığı.</p></div>
+      <div class="card"><h3>Değişiklik uyarısı</h3><p>Yeni betik, içeriği değişen betik ya da değişen güvenlik başlığı (CSP, HSTS...) görüldüğü anda panelde, sabah e-postasında uyarı.</p></div>
+      <div class="card"><h3>Gerekçeli onay kaydı</h3><p>Her betiği tek tıkla, gerekçesiyle onaylarsınız ("iyzico ödeme formu", "pazarlama ekibinin GA etiketi"). İçeriği değişen betiğin onayı otomatik düşer. Denetimde göstereceğiniz kayıt budur.</p></div>
+      <div class="card"><h3>SRI ve CSP önerileri</h3><p>SRI etiketi olmayan her sabit dosya için eklenecek değer, İçerik Güvenliği Politikanızın zayıf noktaları ve raporlama durumu.</p></div>
+      <div class="card"><h3>Sitenin geri kalanı da izlenir</h3><p>Günlük güvenlik taraması, SSL ve alan adı bitiş uyarıları, Google Web Risk kara liste kontrolü; Enterprise'da 5 dakikada bir erişilebilirlik kontrolü.</p></div>
+      <div class="card"><h3>"Biz düzeltelim"</h3><p>CSP kurulumu ve başlık düzeltmelerini isterseniz biz yapalım: abonelere %50 indirimli tek seferlik hizmet.</p></div>
+    </div>
+
+    <h2>Planlar</h2>
+    <div class="plans">
+      <div class="card plan plan--pop">
+        <h3>Pro</h3>
+        <div class="price">₺249/ay</div>
+        <p class="note">KDV dahil · aylık, istediğiniz zaman iptal</p>
+        <ul>
+          <li>1 ödeme sayfası, <strong>her gün</strong> karşılaştırma</li>
+          <li>Gerekçeli betik onayı ve değişiklik uyarısı</li>
+          <li>Ayda 50 güvenlik taraması, OWASP Lite</li>
+          <li>Günlük izleme: SSL, alan adı, kara liste</li>
+        </ul>
+        <a class="btn" href="/odeme?plan=pro_monthly">Pro'ya geç</a>
+      </div>
+      <div class="card plan">
+        <h3>Enterprise</h3>
+        <div class="price">₺1.990/ay</div>
+        <p class="note">KDV dahil · aylık, istediğiniz zaman iptal</p>
+        <ul>
+          <li>10 ödeme sayfası, <strong>6 saatte bir</strong> karşılaştırma</li>
+          <li>Sınırsız tarama, Cloudflare ile 1-Tık Düzeltme</li>
+          <li>5 dakikada bir erişilebilirlik kontrolü</li>
+          <li>KVKK çerez ve üçüncü taraf betik analizi</li>
+        </ul>
+        <a class="btn" href="/odeme?plan=enterprise_monthly">Enterprise'a geç</a>
+      </div>
+    </div>
+    <p class="note">Yıllık ödemede 2 ay bedava. Tüm fiyatlara KDV dahildir; ödemeler iyzico güvencesiyle alınır. Ayrıntılar: <a href="/pricing">fiyatlandırma</a>.</p>
+
+    <h2>Açık konuşalım: neyi görmüyoruz</h2>
+    <p class="honest">Tarayıcı çalıştırmıyoruz. Sayfa açıldıktan sonra başka bir betiğin eklediği betikler (ör. Google Tag Manager'ın yüklediği etiketler) HTML'de olmadığı için görünmez; GTM'in kendisi görünür ve içeriği değişirse uyarı verilir. Tam görünürlük için CSP raporlamasını açmanızı öneririz; kurulumunu sizin için yapabiliriz. Ayrıca bu hizmet PCI DSS uyumluluğu için kayıt ve kanıt üretir; uyumluluk değerlendirmesinin kendisi ödeme kuruluşunuzun ya da yetkili denetçinin (QSA) işidir.</p>
+
+    <h2>Sık sorulan sorular</h2>
+    <details>
+      <summary>Kart formu iyzico'da, bu bana gerekli mi?</summary>
+      <p>Kart numarası iyzico'nun barındırılan sayfasında girilse bile, o sayfaya giden sizin ödeme sayfanızdaki bir betik ziyaretçiyi sahte bir forma yönlendirebilir ya da ad, adres, telefon toplayabilir. PCI DSS 4.0'ın 6.4.3 ve 11.6.1 gereksinimleri bu yüzden kartı barındırılan sayfaya yönlendiren işletmeleri de kapsar.</p>
+    </details>
+    <details>
+      <summary>Sitemi yavaşlatır mı, kurulum gerekir mi?</summary>
+      <p>Hayır. Sitenize kod eklemiyoruz. Ödeme sayfanızı sıradan bir ziyaretçi gibi indirir ve betik dosyalarını okuruz. Ödeme sayfasının alan adı aboneliğinizdeki alan adı olmalı ya da sahipliğini doğrulamış olmalısınız.</p>
+    </details>
+    <details>
+      <summary>Hangi altyapılarla çalışır?</summary>
+      <p>Herkese açık bir adresi olan her ödeme ya da sepet sayfasıyla: ikas, Ticimax, IdeaSoft, Shopify, WooCommerce, OpenCart ya da kendi yazılımınız. Giriş gerektiren adımlarda, aynı betikleri yükleyen girişten önceki son sayfayı (sepet) izleyin.</p>
+    </details>
+    <details>
+      <summary>Uyarı gelirse ne yapmalıyım?</summary>
+      <p>Panel hangi betiğin eklendiğini ya da değiştiğini gösterir. Değişikliği siz ya da ajansınız yaptıysa gerekçesiyle onaylayın. Kimse yapmadıysa betiği hemen kaldırın, yönetici şifrelerinizi değiştirin ve bize yazın: destek@cyberlionai.com.</p>
+    </details>
+
+    <div class="cta">
+      <a class="btn" href="/araclar/odeme-betik-kontrolu">Önce ücretsiz kontrol et</a>
+      <a class="btn btn--ghost" href="/odeme?plan=pro_monthly">Pro'ya geç — ₺249/ay</a>
+    </div>
+  </main>
+
+  <footer>© Cyber Lion AI · <a href="/blog">Blog</a> · <a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış</a> · <a href="/pages/on-bilgilendirme-formu">Ön Bilgilendirme</a> · <a href="/kullanim-kosullari">Kullanım Şartları</a> · <a href="/gizlilik-politikasi">Gizlilik</a> · <a href="/iade-iptal-politikasi">İade ve İptal</a> · Ali Kotan Şahıs İşletmesi · VKN 5810910912</footer>
+</body>
+</html>

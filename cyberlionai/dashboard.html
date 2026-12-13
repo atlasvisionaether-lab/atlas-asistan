@@ -42,6 +42,25 @@
   .alerts .sev--critical{background:var(--bad)} .alerts .sev--warning{background:var(--warn)} .alerts .sev--info{background:var(--ok)}
   .alerts .unread{font-weight:600}
   .alerts time{display:block;color:var(--text-gray);font-size:.8rem}
+  /* Ödeme sayfası betik izleme */
+  .ps-page{border-top:1px solid var(--hairline);padding-top:14px;margin-top:14px}
+  .ps-page:first-child{border-top:0;margin-top:0;padding-top:0}
+  .ps-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .ps-url{font-weight:600;word-break:break-all}
+  .ps-meta{color:var(--text-gray);font-size:.82rem;margin:2px 0 10px}
+  .ps-list{list-style:none;margin:0 0 10px;padding:0}
+  .ps-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--hairline);font-size:.88rem}
+  .ps-list li:last-child{border-bottom:0}
+  .ps-list input{margin-top:4px;flex:0 0 auto}
+  .ps-src{word-break:break-all}
+  .ps-src small{display:block;color:var(--text-gray)}
+  .ps-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .ps-tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:4px;border:1px solid var(--hairline);color:var(--text-gray)}
+  .ps-tag--pending{color:#0a0a0f;background:var(--warn);border-color:transparent}
+  .ps-tag--approved{color:var(--ok);border-color:rgba(95,217,138,.4)}
+  .ps-tag--bad{color:#fff;background:#cc2921;border-color:transparent}
+  .ps-approve{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ps-approve .input{flex:1 1 240px}
   /* ---- Üst çubuk (diğer alt sayfalarla aynı) ---- */
   header.top{position:sticky;top:0;z-index:50;background:var(--glass-bg);
     backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
@@ -354,6 +373,7 @@
             <li><a href="#billing"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span data-i18n="nav.billing">Abonelik</span></a></li>
             <li><a href="#security"><i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="nav.security">Güvenlik</span></a></li>
             <li><a href="#notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i><span data-i18n="nav.notifications">Bildirimler</span></a></li>
+            <li><a href="#payment"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span data-i18n="nav.payment">Ödeme Sayfası</span></a></li>
             <li><a href="#tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span data-i18n="nav.tools">Araçlar</span></a></li>
             <li><a href="#support"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="nav.support">Destek</span></a></li>
           </ul>
@@ -556,6 +576,25 @@
             <p class="card__title"><i class="fa-solid fa-bell" aria-hidden="true"></i><span data-i18n="alerts.title">İzleme uyarıları</span></p>
             <ul class="alerts" id="alertsList"></ul>
             <button class="btn btn--ghost" id="alertsRead" type="button" hidden><span data-i18n="alerts.markRead">Tümünü okundu işaretle</span></button>
+          </div>
+        </section>
+
+        <!-- ÖDEME SAYFASI BETİK İZLEME (PCI DSS 6.4.3 / 11.6.1) -->
+        <section class="section" id="payment" aria-labelledby="paymentTitle">
+          <h2 id="paymentTitle" data-i18n="ps.title">Ödeme Sayfası Betik İzleme</h2>
+          <div class="card">
+            <p class="muted muted--desc" data-i18n="ps.desc">Ödeme sayfanızdaki her betiği kaydederiz; yeni bir betik eklenir ya da var olan bir betiğin içeriği değişirse sizi uyarırız. Kart bilgisi çalan saldırıların (Magecart) çoğu tam olarak böyle başlar. Her betiği gerekçesiyle onaylamanız PCI DSS 4.0 gereksinim 6.4.3 ve 11.6.1 için kayıt oluşturur.</p>
+            <p class="msg" id="psPlanMsg" role="status" aria-live="polite"></p>
+            <form class="form-row" id="psForm" novalidate hidden>
+              <div class="grow">
+                <label class="sr-only" for="psUrl" data-i18n="ps.url">Ödeme sayfasının adresi</label>
+                <input class="input" id="psUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://magazam.com/odeme" />
+              </div>
+              <button class="btn btn--gold" id="psAdd" type="submit"><span data-i18n="ps.add">İzlemeye al</span></button>
+            </form>
+            <p class="msg" id="psMsg" role="status" aria-live="polite"></p>
+            <div id="psPages"></div>
+            <p class="note" data-i18n="ps.limit">Tarayıcı çalıştırmıyoruz: sayfa açıldıktan sonra başka bir betiğin eklediği betikler (ör. Google Tag Manager etiketleri) görünmez; GTM'in kendisi görünür ve içeriği değişirse uyarı verilir. Tam görünürlük için CSP raporlamasını açmanızı öneririz.</p>
           </div>
         </section>
 

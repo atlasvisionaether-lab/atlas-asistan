@@ -283,6 +283,25 @@
       "politikaAnahtari": "İzleme uyarıları"
     },
     {
+      "id": "odeme_sayfasi_izleme",
+      "tr": "Ödeme sayfası betik envanteri",
+      "en": "Payment page script inventory",
+      "kaynak": "cl_payment_pages, cl_payment_scripts — db/migrations/014_payment_script_monitor.sql; api/_lib/payscript-monitor.js",
+      "amac": "Ücretli planlarda müşterinin kendi ödeme sayfasındaki betiklerin değişikliğini tespit etmek ve onay kaydını (PCI DSS 6.4.3 / 11.6.1) tutmak. Betik içeriği ve ham başlık değeri saklanmaz; adres, özet (SHA-256) ve müşterinin yazdığı onay gerekçesi saklanır.",
+      "playKategori": "App activity",
+      "playTip": "Other user-generated content",
+      "toplanir": true,
+      "paylasilir": false,
+      "zorunlu": false,
+      "aktarimdaSifreli": true,
+      "silinebilir": true,
+      "ucuncuTaraf": [
+        "Supabase"
+      ],
+      "politikada": true,
+      "politikaAnahtari": "Ödeme sayfası izleme"
+    },
+    {
       "id": "tarama_gunlugu",
       "tr": "Tarama günlüğü (kim, hangi alan adını, hangi seviyede taradı)",
       "en": "Scan log (who scanned which domain, at which level)",
@@ -455,7 +474,9 @@
       "monitor_alerts",
       "cl_waitlist",
       "cl_assistant_messages",
-      "cl_user_prefs"
+      "cl_user_prefs",
+      "cl_payment_pages",
+      "cl_payment_scripts"
     ],
     "silinenHesap": "Supabase auth.users satırı (GoTrue admin ucu, servis rolü)",
     "anonimlestirilenTablolar": [

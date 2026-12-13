@@ -18,8 +18,8 @@ Bu sözleşme, Alıcının Satıcıya ait https://www.cyberlionai.com internet s
 ## MADDE 2 - HİZMETİN NİTELİĞİ
 Konu: Yapay zeka destekli web güvenlik tarama hizmeti (SaaS)
 - Free Plan: 3 tarama, temel SSL/TLS ve başlık kontrolü
-- Pro Plan: Ayda 50 tarama, OWASP Lite, PDF rapor, günlük izleme, güven rozeti - 249 TL / ay veya 2.490 TL / yıl (KDV dahil)
-- Enterprise Plan: Sınırsız tarama, Cloudflare 1-tık düzeltme, 5dk uptime kontrolü, kurumsal raporlama - 1.990 TL / ay veya 19.900 TL / yıl (KDV dahil)
+- Pro Plan: Ayda 50 tarama, OWASP Lite, PDF rapor, günlük izleme, güven rozeti, ödeme sayfası betik izleme (1 sayfa, günlük) - 249 TL / ay veya 2.490 TL / yıl (KDV dahil)
+- Enterprise Plan: Sınırsız tarama, Cloudflare 1-tık düzeltme, 5dk uptime kontrolü, ödeme sayfası betik izleme (10 sayfa, 6 saatte bir), kurumsal raporlama - 1.990 TL / ay veya 19.900 TL / yıl (KDV dahil)
 Tüm hizmetler dijital ortamda anında ifa edilir, fiziksel kargo yoktur.
 
 ## MADDE 3 - FİYAT VE ÖDEME
